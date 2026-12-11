@@ -1,21 +1,32 @@
-AIMS
+Lead Conversion Follow-up Automation
 
-When a Lead is converted into an Account and Contact, I want the first steps of the customer handover to be automated.
+Overview
 
-The new Contact receives a welcome email with a link to a pdf that has been uploaded to Salesforce Files. The PDF contains useful information about the company. If no contact email address is found, the email is skipped.
+For this project, I wanted to work on Record-Triggered flows and more automation.
 
-At the same time, Salesforce creates a follow-up Task for the Account Owner, reminding them to get in touch with the new customer within three days.
+When a Lead is converted into an Account and Contact, the following steps are automated:
+
+- The new Contact receives a welcome email with a link to a PDF I've uploaded to Salesforce Files. The PDF contains useful information about the company. If no Contact email address is found, the email is skipped.
+- At the same time, Salesforce creates a follow-up Task for the Account Owner to remind them to get in touch with the new customer within three days.
 
 The idea is to reduce manual work and make sure new customers don't get forgotten after conversion.
 
-How the Flow Works
+Implementation
 
-The automation is built using a record-triggered flow on the lead object.
+I built an after-save Record-Triggered Flow on the Lead object. It runs when a Lead is converted and uses the converted Contact's ID to retrieve the Contact record.
+A Decision element checks whether the Contact has an email address. If one is available, the Flow sends the welcome email. The Flow also creates a follow-up Task for the Account Owner, due three days after conversion.
+The Flow is configured to run only when the Lead first meets the entry conditions.
 
-When a Lead is converted:
+Salesforce Skills Demonstrated
 
-1. The Flow retrieves the newly converted Contact using the Converted Contact ID.
-2. A Decision element checks whether the Contact has an email address.
-3. If an email address is available, a welcome email is sent with a link to the company PDF.
-4. If an email address is unavailable, the email step is skipped.
-5. Regardless of the email outcome, a follow-up Task is created for the Account Owner.
+Record-Triggered Flows
+After-Save Flow Automation
+Flow Entry Conditions
+Get Records
+Decision Elements
+Formula Resources
+Send Email
+Create Records
+Salesforce Files
+Task Automation
+Working with Converted Lead Records

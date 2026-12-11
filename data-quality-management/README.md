@@ -1,94 +1,53 @@
 Data Quality Management
 
-AIMS
+Overview
 
-Poor-quality data can make it difficult for a sales team to function.
-
-The aim of this project was to improve data quality by preventing duplicate Leads, enforcing important data requirements, and making incomplete records easier to identify.
-
-BUSINESS VALUE
-
-This project can help an organisation maintain more reliable customer data, reduce duplicate records, and give sales management better visibility of data quality.
+For this project, I wanted to address three things: duplicate Leads, missing information, and the difficulty of keeping track of incomplete records.
 
 
-The solution includes:
+I worked on improving the quality of Lead and Account data.
 
-Duplicate detection to identify and prevent the creation of duplicate Lead records.
+I used matching rules and duplicate rules to deal with duplicate Leads, a validation rule to make sure Accounts have an Industry value, and a formula field to calculate how complete each Lead record is.
 
-Account validation rules to encourage consistent and reliable Account information.
+Finally, I created reports and a dashboard to make it easier to see where information was missing.
 
-A Lead Data Completeness score to highlight missing information.
 
-Reports and a dashboard to help the sales team and management monitor data quality.
 
-IMPLEMENTATION
+Duplicate Leads
 
-1. Duplicate Lead Prevention
+I created two matching rules:
 
-Created a Lead matching rule using exact Email matching.
+- An exact match on Email. The duplicate rule blocks the new Lead.
+- A match on First Name, Last Name and Company. This displays a warning but allows the user to continue.
 
-Created a duplicate rule to block Leads with an existing matching email address.
+The second rule is a warning because matching names and company names don't necessarily mean two records are duplicates.
 
-Added a second matching rule using First Name, Last Name and Company to identify potential duplicates with different email addresses.
+Missing Information
 
-Configured the second rule to display a warning while allowing the user to continue.
+- Created a validation rule to require an Industry value when saving an account.
+- Added an Unknown option to the Industry picklist.
 
-2. Account Validation Rules
+Lead Data Completeness
 
-Created a validation rule to require an Industry value when saving an Account.
-
-Added an Unknown option to the Industry picklist.
-
-3. Lead Data Completeness
-
-Created a custom formula field to calculate Lead data completeness as a percentage.
-
-The score checks whether Email, Phone, Title, and Industry are populated.
-
-Added the score to the Lead record header using a custom Compact Layout.
-
+To easily analyze data completeness, I created a custom formula field to calculate Lead data completeness as a percentage/score.
+The score checks whether Email, Phone, Title, and Industry are populated and is displayed on the Lead record header.
 This makes incomplete records easier for users to identify.
 
-4. Reports and Dashboard
+Reports and Dashboard
 
 Created reports to monitor data quality:
+- Leads with Incomplete Data
+- Leads by Data Completeness
+Then I combined these reports into a Leads and Account Data Quality dashboard.
 
-Leads with Incomplete Data
-
-Leads by Data Completeness
-
-Combined these reports into a Leads and Account Data Quality dashboard.
-
-TESTING
-
-Tested duplicate Lead prevention using two Leads with the same email address.
-
-Tested potential duplicate detection using matching names and company names but different email addresses.
-
-Tested Account validation rules with missing and populated Industry values.
-
-Checked that the Data Completeness formula returned the expected percentages.
-
-Verified that reports and dashboard components reflected the test data.
-
-SALESFORCE SKILLS DEMONSTRATED
+Salesforce Skills Demonstrated
 
 Matching Rules
-
 Duplicate Rules
-
 Validation Rules
-
 Custom Picklist Values
-
 Formula Fields
-
 Compact Layouts
-
 Salesforce Reports
-
 Dashboards
-
 Data Import Wizard
-
-Data Quality Management
