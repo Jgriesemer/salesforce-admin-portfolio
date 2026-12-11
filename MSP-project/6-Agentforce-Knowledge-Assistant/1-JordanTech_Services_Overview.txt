@@ -1,0 +1,50 @@
+# JordanTech Services Overview
+
+JordanTech is a fictional B2B Managed Services Provider offering
+software licences, security services and backup subscriptions to
+business customers.
+
+## Software Licences
+
+### Adobe Creative Suite
+
+-   Monthly licence: \$65 per licence.
+-   Annual licence: \$650 per licence.
+
+## Security Services
+
+### Security Normal -- \$30/month
+
+-   Covers 1--10 devices.
+-   Endpoint monitoring and threat detection.
+
+### Security Pro -- \$50/month
+
+-   Covers 11--50 devices.
+-   Includes Security Normal features and advanced reporting.
+
+### Security Premium -- \$80/month
+
+-   Covers 51 or more devices.
+-   Includes Security Pro features and priority support.
+
+## Backup Services
+
+### Backup 500 GB -- \$120/year
+
+-   Includes 500 GB of backup storage.
+
+### Additional Backup Storage -- \$2/month
+
+-   Provides an additional 100 GB per unit.
+
+## Customer Support
+
+JordanTech customers can submit technical support requests through the
+support process.
+
+Support requests are prioritised and routed to the appropriate support
+team according to their priority.
+
+For account-specific or technical issues, customers should contact the
+JordanTech support team.
