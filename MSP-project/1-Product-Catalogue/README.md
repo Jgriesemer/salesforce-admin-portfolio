@@ -1,133 +1,53 @@
-# 5. Product Catalogue
+Data Quality Management
 
-## 1. Purpose
+Overview
 
-The Product Catalogue defines the software licences, security packages and backup subscriptions that JordanTech offers to business customers.
+For this project, I wanted to address three things: duplicate Leads, missing information, and the difficulty of keeping track of incomplete records.
 
-It provides a consistent catalogue of products and prices that can be used when creating sales Opportunities and recording customer purchases.
 
-All prices are in USD.
+I worked on improving the quality of Lead and Account data.
 
-## 2. Product Catalogue Requirements
+I used matching rules and duplicate rules to deal with duplicate Leads, a validation rule to make sure Accounts have an Industry value, and a formula field to calculate how complete each Lead record is.
 
-JordanTech offers three main product categories:
+Finally, I created reports and a dashboard to make it easier to see where information was missing.
 
-- Software licences
-- Security packages
-- Backup subscriptions
 
-### 2.1 Software – Adobe Creative Suite
 
-JordanTech resells Adobe Creative Suite licences.
+Duplicate Leads
 
-Customers can purchase licences on either a monthly or annual basis.
+I created two matching rules:
 
-| Product | Price | Billing Frequency |
-|---|---:|---|
-| Adobe Creative Suite – Monthly | $65 | Monthly |
-| Adobe Creative Suite – Annual | $650 | Annual |
+- An exact match on Email. The duplicate rule blocks the new Lead.
+- A match on First Name, Last Name and Company. This displays a warning but allows the user to continue.
 
-Each licence is priced individually. Customers purchasing multiple licences will have the quantity recorded against the Product when a sale is created.
+The second rule is a warning because matching names and company names don't necessarily mean two records are duplicates.
 
-### 2.2 Security Packages
+Missing Information
 
-JordanTech offers three fixed-price security packages. Each package covers a specified range of devices.
+- Created a validation rule to require an Industry value when saving an account.
+- Added an Unknown option to the Industry picklist.
 
-| Package | Device Coverage | Price | Billing Frequency |
-|---|---|---:|---|
-| Security – Normal | 1–10 devices | $30 | Monthly |
-| Security – Pro | 11–50 devices | $50 | Monthly |
-| Security – Premium | 51+ devices | $80 | Monthly |
+Lead Data Completeness
 
-Package features:
+To easily analyze data completeness, I created a custom formula field to calculate Lead data completeness as a percentage/score.
+The score checks whether Email, Phone, Title, and Industry are populated and is displayed on the Lead record header.
+This makes incomplete records easier for users to identify.
 
-- **Normal:** Endpoint monitoring and threat detection.
-- **Pro:** Normal features plus advanced reporting.
-- **Premium:** Pro features plus priority support.
+Reports and Dashboard
 
-Security packages are fixed-price subscriptions. The number of devices covered determines which package the customer requires; it does not multiply the package price.
+Created reports to monitor data quality:
+- Leads with Incomplete Data
+- Leads by Data Completeness
+Then I combined these reports into a Leads and Account Data Quality dashboard.
 
-Each purchase is therefore recorded as one package.
+SALESFORCE SKILLS DEMONSTRATED
 
-### 2.3 Backup Subscriptions
-
-JordanTech offers an annual backup subscription with additional storage available as a separate monthly purchase.
-
-| Product | Included Storage | Price | Billing Frequency |
-|---|---:|---:|---|
-| Backup – 500 GB | 500 GB | $120 | Annual |
-| Backup – Additional 100 GB | Additional 100 GB | $2 | Monthly |
-
-The initial subscription includes 500 GB of storage.
-
-Customers can purchase additional storage at any time during their subscription. Each additional 100 GB unit costs $2 per month.
-
-Multiple units can be purchased to increase the customer's storage allowance.
-
-## 3. Salesforce Implementation
-
-The standard Salesforce Product object is used to store the catalogue.
-
-Products are organised using Product Families:
-
-- Software
-- Security
-- Backup
-
-A custom **Billing Frequency** picklist field was created with two values:
-
-- Monthly
-- Annual
-
-This identifies the billing frequency associated with each Product.
-
-The Standard Price Book is used to store the selling prices for the Products.
-
-## 4. Product Catalogue Configuration
-
-Seven active Product records were created:
-
-1. Adobe Creative Suite – Monthly
-2. Adobe Creative Suite – Annual
-3. Security – Normal
-4. Security – Pro
-5. Security – Premium
-6. Backup – 500 GB
-7. Backup – Additional 100 GB
-
-Each Product has a corresponding Standard Price Book Entry.
-
-## 5. Design Decisions
-
-### Separate Products for Billing Frequencies
-
-Adobe Creative Suite is represented by two Product records because the monthly and annual offerings have different prices and billing frequencies.
-
-### Fixed-Price Security Packages
-
-Security packages are separate Products rather than a single Product with a variable price.
-
-This makes the three package options clear and ensures that the price is not calculated per device.
-
-### Additional Backup Storage
-
-Additional storage is represented as a separate Product. Salesforce can record the number of 100 GB units purchased when the sale is recorded.
-
-### Product Quantity
-
-Product quantity will be used differently depending on the offering:
-
-- Adobe licences: quantity represents the number of licences purchased.
-- Security packages: quantity remains one per package.
-- Additional backup storage: quantity represents the number of additional 100 GB units purchased.
-
-## 6. Salesforce Skills Demonstrated
-
-- Standard Salesforce Products
-- Product Families
-- Custom Picklist Fields
-- Standard Price Book
-- Price Book Entries
-- Product Catalogue Design
-- Business Requirements Analysis
-- Product and Pricing Configuration
+Matching Rules
+Duplicate Rules
+Validation Rules
+Custom Picklist Values
+Formula Fields
+Compact Layouts
+Salesforce Reports
+Dashboards
+Data Import Wizard
